@@ -1,0 +1,86 @@
+.icms-activity__list {
+    gap: $spacer;
+    flex-direction: column;
+    align-items: normal;
+    &-day {
+        &-title {
+            font-size: $font-size-lg;
+            margin-bottom: $spacer;
+            margin-left: $spacer*0.5;
+            color: $gray-600;
+            display: flex;
+            align-items: center;
+            gap: $spacer;
+            &::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                background: $gray-600;
+                border-radius: 50%;
+            }
+        }
+    }
+    &-item {
+        display: flex;
+        align-items: flex-start;
+        gap: $spacer;
+        padding: $spacer 0 $spacer $spacer*1.5;
+        margin-left: calc(#{$spacer*0.5} + 2.5px);
+        border-left: 1px solid $gray-200;
+        &-body {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            gap: $spacer*0.5;
+            h6 a {
+                color: inherit;
+                font-weight: 600;
+            }
+        }
+        &-images {
+            display: flex;
+            gap: $spacer*0.5;
+            flex-wrap: wrap;
+            > a {
+                text-decoration: none;
+                border-radius: $border-radius-sm;
+                color: $white;
+                overflow: hidden;
+            }
+            &-more {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: $secondary;
+                padding: $spacer $spacer*1.5;
+                font-size: 150%;
+            }
+
+        }
+        &-desc {
+            padding: $spacer*0.5;
+            background-color: $gray-100;
+            border-radius: 0 $border-radius $border-radius 0;
+            border-left: 2px solid $gray-400;
+        }
+        .details {
+            display: flex;
+            align-items: center;
+            gap: $spacer*0.75;
+        }
+        .badge-activity {
+            background: $gray-100;
+            color: $gray-600;
+        }
+    }
+    &-wd {
+        display: flex;
+        gap: $spacer*1.75;
+        flex-direction: column;
+        .icms-activity__list-item {
+            margin-left: 0;
+            border-left: none;
+            padding: 0;
+        }
+    }
+}

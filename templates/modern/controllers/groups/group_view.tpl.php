@@ -1,0 +1,35 @@
+<?php $this->renderChild('group_header', ['group' => $group]); ?>
+<?php if ($display_closed) { ?>
+    <div class="alert alert-warning my-3">
+        <?php echo LANG_GROUP_IS_CLOSED; ?>
+    </div>
+<?php } ?>
+<div id="group_profile" class="content_item groups_item icms-groups-profile">
+    <div class="icms-content-fields">
+        <?php foreach ($fields_fieldsets as $fieldset_id => $fieldset) { ?>
+
+            <?php if ($fieldset['title']) { ?>
+                <div class="fields_group fields_group_groups_<?php echo $fieldset_id ?>">
+                    <h3 class="mb-3 h4"><?php html($fieldset['title']); ?></h3>
+            <?php } ?>
+
+            <?php if (!empty($fieldset['fields'])) { ?>
+                <?php foreach ($fieldset['fields'] as $name => $field) { ?>
+
+                    <div class="field ft_<?php echo $field['type']; ?> f_<?php echo $field['name']; ?> <?php echo $field['options']['wrap_type']; ?>_field" <?php if($field['options']['wrap_width']){ ?> style="width: <?php echo $field['options']['wrap_width']; ?>;"<?php } ?>>
+                        <?php if ($field['options']['label_in_item'] != 'none') { ?>
+                            <div class="title_<?php echo $field['options']['label_in_item']; ?>"><?php html($field['title']); ?>: </div>
+                        <?php } ?>
+                        <div class="value"><?php echo $field['html']; ?></div>
+                    </div>
+
+                <?php } ?>
+            <?php } ?>
+
+            <?php if ($fieldset['title']) { ?></div><?php } ?>
+
+        <?php } ?>
+    </div>
+</div>
+
+<?php $this->block('groups_group_view_bottom'); ?>

@@ -1,0 +1,10 @@
+#search_results_list {
+    .icms-card__body {
+        em {
+            color: $danger;
+        }
+        img {
+            border-radius: $border-radius;
+        }
+    }
+}
