@@ -946,9 +946,13 @@ function bc_format($value) {
  */
 function string_iptobin($ip) {
     if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
-        return current(unpack('A4', inet_pton($ip)));
+        $packed = inet_pton($ip);
+        $unpacked = ($packed !== false) ? unpack('A4', $packed) : false;
+        return $unpacked ? current($unpacked) : null;
     } elseif (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-        return current(unpack('A16', inet_pton($ip)));
+        $packed = inet_pton($ip);
+        $unpacked = ($packed !== false) ? unpack('A16', $packed) : false;
+        return $unpacked ? current($unpacked) : null;
     } else {
         return null;
     }
